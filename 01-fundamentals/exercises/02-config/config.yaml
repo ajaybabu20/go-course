@@ -1,0 +1,15 @@
+listen_addr: ":14322"
+rules:
+  - host: api.anthropic.com
+    header_name: x-api-key
+    secret_ref: ANTHROPIC_API_KEY
+
+  - host: api.openai.com
+    header_name: Authorization
+    header_prefix: "Bearer "
+    secret_ref: OPENAI_API_KEY
+
+  - host: api.github.com
+    header_name: Authorization
+    header_prefix: "token "
+    secret_ref: GITHUB_TOKEN

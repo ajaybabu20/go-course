@@ -1,0 +1,37 @@
+# Paperclip Egress Proxy Configuration
+# Secrets are loaded from environment variables (ECS Secrets Manager)
+
+listen_addr: ":14322"
+health_addr: ":14323"
+
+# Default policy for hosts not in rules
+default_policy: deny
+
+# Block private IP ranges (RFC-1918, metadata, loopback)
+block_private_ips: true
+
+rules:
+  - host: api.anthropic.com
+    auth_type: api-key
+    header_name: x-api-key
+    secret_env: ANTHROPIC_API_KEY
+
+  - host: api.openai.com
+    auth_type: bearer
+    secret_env: OPENAI_API_KEY
+
+  - host: api.github.com
+    auth_type: bearer
+    header_prefix: "token "
+    secret_env: GITHUB_TOKEN
+
+  - host: bedrock-runtime.ap-southeast-2.amazonaws.com
+    auth_type: aws-sigv4
+    aws_service: bedrock
+    aws_region: ap-southeast-2
+
+  - host: registry.npmjs.org
+    auth_type: passthrough
+
+  - host: github.com
+    auth_type: passthrough
